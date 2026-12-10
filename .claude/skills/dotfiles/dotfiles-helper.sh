@@ -65,9 +65,7 @@ case "$action" in
     read -r os arch <<EOF
 $(uname -s -m)
 EOF
-    if [ -n "${TERMUX_VERSION:-}" ]; then
-      echo "termux $os $arch pkg"
-    elif [ "$os" = "Darwin" ]; then
+    if [ "$os" = "Darwin" ]; then
       echo "macos $os $arch brew"
     else
       if command -v brew >/dev/null 2>&1; then
@@ -83,10 +81,6 @@ EOF
   pkg-search)
     query="$1"
     [ -z "$query" ] && { echo "Usage: dotfiles-helper.sh pkg-search <name>"; exit 1; }
-    if [ -n "${TERMUX_VERSION:-}" ]; then
-      echo "# pkg (Termux):"
-      pkg search "$query" 2>/dev/null | head -10
-    fi
     if command -v brew >/dev/null 2>&1; then
       echo "# brew:"
       brew search "$query" 2>/dev/null | head -10

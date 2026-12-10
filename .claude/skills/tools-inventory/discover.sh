@@ -26,10 +26,7 @@ read -r os arch <<EOF
 $(uname -s -m)
 EOF
 
-if [ -n "${TERMUX_VERSION:-}" ]; then
-  platform="termux"
-  pkgmgr="pkg"
-elif [ "$os" = "Darwin" ]; then
+if [ "$os" = "Darwin" ]; then
   platform="macos"
   pkgmgr="brew"
 else
@@ -46,11 +43,9 @@ fi
 section "Platform"
 echo "$os $arch ($platform, $pkgmgr)"
 
-if match "system" || match "package" || match "pkg" || match "brew" || match "apt"; then
+if match "system" || match "package" || match "brew" || match "apt"; then
   section "System Packages (explicitly installed)"
-  if [ "$pkgmgr" = "pkg" ]; then
-    pkg list-installed 2>/dev/null | grep -v ',automatic]' | sed 's|/.*||' | sort
-  elif [ "$pkgmgr" = "brew" ]; then
+  if [ "$pkgmgr" = "brew" ]; then
     echo "# Formulae (leaves):"
     brew leaves 2>/dev/null | sort
     if [ "$os" = "Darwin" ]; then

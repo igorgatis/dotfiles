@@ -49,8 +49,6 @@ When in a project directory, these files pin versions that override globals:
 - **Don't suggest installing what's already there.** Run this inventory first.
 - **Repo-local versions win.** If `.mise.toml` says node 20 but global is 22,
   the project uses 20. Don't upgrade it without understanding why.
-- **Termux != standard Linux.** Many packages exist but some have quirks:
-  no systemd, different paths ($PREFIX instead of /usr), proot needed for /tmp.
 - **`brew leaves` vs `brew list`**: leaves shows what the USER installed,
   list includes all deps. Use leaves for inventory.
 - **mise shims**: `~/.local/share/mise/shims` is on PATH for non-interactive shells.

@@ -1,7 +1,6 @@
 # Shell Configuration
 
 Managed with [yadm](https://yadm.io). Supports bash and zsh on Linux and macOS.
-Termux-host-only tweaks (proot launcher, etc.) live in `termux.sh` as a no-op-elsewhere bucket.
 
 ## Structure
 
@@ -16,7 +15,6 @@ Termux-host-only tweaks (proot launcher, etc.) live in `termux.sh` as a no-op-el
   env.sh                # Environment: PATH, locale, brew, mise shims
   interactive.sh        # Interactive entry point, sources shell-specific + common
   aliases.sh            # Shell-agnostic aliases
-  termux.sh             # Termux-host-only tweaks: BROWSER, URL bridge, debian launcher (skipped elsewhere)
   prompt.sh             # Prompt setup (starship or fallback)
   completion.sh         # Tab completion
   tools.sh              # Lazy tool installation helpers
@@ -68,8 +66,6 @@ Termux-host-only tweaks (proot launcher, etc.) live in `termux.sh` as a no-op-el
 
 - **macOS**: Brew at `/opt/homebrew` (ARM) or `/usr/local` (Intel)
 - **Linux**: Brew at `/home/linuxbrew/.linuxbrew` or `~/.linuxbrew`
-- **Termux host**: not a primary target. `termux.sh` is gated on `$TERMUX_VERSION`
-  and contains the `debian()` proot-distro launcher; add other host-only bits there.
 
 ## Adding New Tools
 
