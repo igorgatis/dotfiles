@@ -197,7 +197,6 @@
       "mcp__chrome-devtools__take_screenshot",
       "mcp__chrome-devtools__take_snapshot",
       "mcp__chrome-devtools__wait_for",
-      "Bash(rtk grep *)",
       "Read(//home/igorgatis/.pulumi/bin/**)",
       "Bash(mise which *)"
     ],
@@ -215,27 +214,17 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "rtk hook claude"
-          }
-        ]
-      }
-    ]
-  },
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh",
     "padding": 0
   },
   "enabledPlugins": {
-    "code-review@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "skillOverrides": {
+    "tools-inventory": "off"
   },
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
@@ -247,7 +236,6 @@
   "autoMode": {
     "allow": [
       "$defaults",
-      "Bash(rtk:*) — rtk is only a token-saving wrapper (a hook rewrites git/pnpm/gh/grep calls to it): judge the wrapped command exactly as if it ran without rtk; `rtk proxy <cmd>` runs any command and is never routine",
       "Bash(rgx:*) — search tool, routine read-only usage in this project",
       "Bash(pnpm run gcloud:auth)",
       "Bash(pushd:*)"
@@ -268,7 +256,7 @@
       "**Protected IaC scopes**: IAM, networking, quota and node-pool resources, and anything production as defined above",
       "**Sensitive files**: *.secrets, *.key, credentials.json, service-account JSON files, prod env files and plists, .keys/ directories",
       "**Primary use of Claude Code**: software development (TypeScript and Go; web and mobile apps on GCP and Firebase) and personal notes",
-      "**CLIs**: rtk (token-saving wrapper for git/pnpm/gh), rgx (indexed ripgrep), mise (tool manager and task runner), pnpm (npx is not used)"
+      "**CLIs**: rgx (indexed ripgrep), mise (tool manager and task runner), pnpm (npx is not used)"
     ]
   },
   "voiceEnabled": true
